@@ -1,0 +1,463 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        background-color: theme('colors.surface');
+        color: theme('colors.on-background');
+        font-family: 'Inter', sans-serif;
+    }
+}
+
+@layer components {
+    .card {
+        @apply bg-white rounded-lg shadow-sm border border-outline-variant;
+        border-color: #c5c5d3;
+    }
+    .btn-primary {
+        @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-semibold text-sm transition-colors;
+        background-color: #1e3a8a;
+        color: #ffffff;
+    }
+    .btn-primary:hover {
+        background-color: #162d6a;
+    }
+    .btn-secondary {
+        @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-semibold text-sm border transition-colors;
+        background-color: #ffffff;
+        color: #444651;
+        border-color: #c5c5d3;
+    }
+    .btn-secondary:hover {
+        background-color: #f2f4f6;
+    }
+    .sidebar-link {
+        @apply flex items-center gap-3 px-2 py-2 rounded-lg transition-all duration-200;
+    }
+    .sidebar-link.active {
+        background-color: #d6e0f1;
+        color: #1a2744;
+    }
+    .badge-blue {
+        @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+        background-color: #d6e0f1;
+        color: #1a2744;
+    }
+    .badge-green {
+        @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+        background-color: #d1fae5;
+        color: #065f46;
+    }
+    .badge-orange {
+        @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+        background-color: #ffdad6;
+        color: #93000a;
+    }
+    .badge-red {
+        @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+        background-color: #ffdad6;
+        color: #93000a;
+    }
+    .badge-purple {
+        @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+        background-color: #e0e7ff;
+        color: #3730a3;
+    }
+    .badge-primary {
+        @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+        background-color: #d6e0f1;
+        color: #1a2744;
+    }
+    .badge-amber {
+        @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+        background-color: #fef3c7;
+        color: #92400e;
+    }
+    .badge-slate {
+        @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+        background-color: #e0e3e5;
+        color: #444651;
+    }
+    .btn-danger {
+        @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-semibold text-sm transition-colors;
+        background-color: #ba1a1a;
+        color: #ffffff;
+    }
+    .btn-danger:hover {
+        background-color: #9a1515;
+    }
+    .table-container {
+        @apply overflow-x-auto rounded-lg border border-outline-variant;
+        border-color: #c5c5d3;
+    }
+    .data-table {
+        @apply min-w-full divide-y;
+        border-color: #c5c5d3;
+    }
+    .data-table th {
+        @apply px-4 py-3 text-left uppercase tracking-wider;
+        font-size: 11px;
+        font-weight: 700;
+        color: #555f6d;
+        background-color: #eceef0;
+        letter-spacing: 0.05em;
+    }
+    .data-table td {
+        @apply px-4 py-3.5 text-sm border-t;
+        color: #191c1e;
+        border-color: #c5c5d3;
+    }
+    .data-table tr:hover td {
+        background-color: #f2f4f6;
+    }
+    .section-title {
+        @apply font-semibold;
+        color: #191c1e;
+        font-size: 20px;
+        line-height: 28px;
+    }
+
+    /* ═══ ADMIN DARK THEME ═══ */
+    .admin-layout {
+        background-color: #0a0a12;
+    }
+    .admin-layout .admin-sidebar {
+        background: linear-gradient(180deg, #0c0c1d 0%, #1a1040 50%, #0f0a2e 100%);
+    }
+    .admin-layout .admin-sidebar-link {
+        @apply flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 text-sm;
+        color: #a5a6b8;
+    }
+    .admin-layout .admin-sidebar-link:hover {
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.06);
+    }
+    .admin-layout .admin-sidebar-link.active {
+        color: #fef3c7;
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(245, 158, 11, 0.08) 100%);
+        box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.2);
+    }
+    .admin-layout .admin-sidebar-link.active svg {
+        color: #fbbf24;
+    }
+    .admin-layout .admin-section-label {
+        @apply text-[10px] font-bold uppercase tracking-widest;
+        color: #5a5b6d;
+    }
+    .admin-layout .admin-topbar {
+        background: rgba(15, 15, 25, 0.85);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .admin-layout .admin-card {
+        background: rgba(20, 20, 35, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 16px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.03);
+    }
+    .admin-layout .admin-card-header {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .admin-layout .admin-text {
+        color: #e2e3e8;
+    }
+    .admin-layout .admin-text-muted {
+        color: #7a7b8d;
+    }
+    .admin-layout .admin-text-gold {
+        color: #fbbf24;
+    }
+    .admin-layout .admin-badge {
+        @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold;
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.2) 0%, rgba(217, 119, 6, 0.15) 100%);
+        color: #fcd34d;
+        border: 1px solid rgba(245, 158, 11, 0.25);
+        box-shadow: 0 0 12px rgba(245, 158, 11, 0.1);
+    }
+    .admin-layout .admin-input {
+        @apply w-full px-4 py-2.5 text-sm rounded-xl transition-colors;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: #e2e3e8;
+    }
+    .admin-layout .admin-input::placeholder {
+        color: #5a5b6d;
+    }
+    .admin-layout .admin-input:focus {
+        outline: none;
+        border-color: rgba(245, 158, 11, 0.4);
+        box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+    }
+    .admin-layout .admin-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .admin-layout .admin-table th {
+        @apply px-4 py-3 text-left uppercase tracking-wider;
+        font-size: 10px;
+        font-weight: 700;
+        color: #7a7b8d;
+        background: rgba(255, 255, 255, 0.03);
+        letter-spacing: 0.06em;
+    }
+    .admin-layout .admin-table td {
+        @apply px-4 py-3.5 text-sm;
+        color: #c8c9d4;
+        border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    .admin-layout .admin-table tr:hover td {
+        background: rgba(255, 255, 255, 0.03);
+    }
+    .admin-layout .admin-stat-card {
+        @apply relative overflow-hidden rounded-2xl p-5;
+        background: rgba(20, 20, 35, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .admin-layout .admin-stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #f59e0b, #d97706, #b45309);
+        opacity: 0;
+        transition: opacity 0.2s;
+    }
+    .admin-layout .admin-stat-card:hover::before {
+        opacity: 1;
+    }
+    .admin-layout .admin-btn {
+        @apply inline-flex items-center justify-center px-4 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200;
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        color: #1a0a00;
+        box-shadow: 0 2px 8px rgba(245, 158, 11, 0.25);
+    }
+    .admin-layout .admin-btn:hover {
+        background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+        box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
+        transform: translateY(-1px);
+    }
+    .admin-layout .admin-btn-secondary {
+        @apply inline-flex items-center justify-center px-4 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200;
+        background: rgba(255, 255, 255, 0.06);
+        color: #c8c9d4;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .admin-layout .admin-btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+    }
+    .admin-layout .admin-divider {
+        height: 1px;
+        background: rgba(255, 255, 255, 0.06);
+    }
+    .admin-layout .admin-avatar {
+        @apply flex items-center justify-center text-xs font-bold;
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        color: #1a0a00;
+    }
+    .admin-layout .admin-empty {
+        @apply text-center py-16;
+        color: #5a5b6d;
+    }
+
+    /* ═══ ADMIN: AUTO-DARK existing components ═══ */
+    .admin-layout .card {
+        background: rgba(20, 20, 35, 0.8);
+        border-color: rgba(255, 255, 255, 0.06);
+        box-shadow: 0 1px 3px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.03);
+    }
+    .admin-layout .text-on-surface,
+    .admin-layout h1, .admin-layout h2, .admin-layout h3 {
+        color: #e2e3e8 !important;
+    }
+    .admin-layout .text-on-surface-variant,
+    .admin-layout p.text-on-surface-variant {
+        color: #7a7b8d !important;
+    }
+    .admin-layout .text-headline-lg {
+        color: #ffffff !important;
+    }
+    .admin-layout .bg-white {
+        background: rgba(20, 20, 35, 0.8) !important;
+    }
+    .admin-layout .bg-gray-50,
+    .admin-layout .bg-gray-100 {
+        background: rgba(255, 255, 255, 0.03) !important;
+    }
+    .admin-layout input[type="text"],
+    .admin-layout input[type="email"],
+    .admin-layout input[type="number"],
+    .admin-layout input[type="search"],
+    .admin-layout input[type="password"],
+    .admin-layout textarea {
+        background: rgba(255, 255, 255, 0.04) !important;
+        border-color: rgba(255, 255, 255, 0.08) !important;
+        color: #e2e3e8 !important;
+    }
+    .admin-layout select {
+        background: rgba(30, 32, 48, 0.95) !important;
+        border-color: rgba(255, 255, 255, 0.12) !important;
+        color: #e2e3e8 !important;
+    }
+    .admin-layout select option {
+        background: #1e2030 !important;
+        color: #e2e3e8 !important;
+    }
+    .admin-layout input::placeholder,
+    .admin-layout textarea::placeholder {
+        color: #5a5b6d !important;
+    }
+    .admin-layout input:focus,
+    .admin-layout textarea:focus {
+        border-color: rgba(245, 158, 11, 0.4) !important;
+        box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1) !important;
+    }
+    .admin-layout select:focus {
+        border-color: rgba(245, 158, 11, 0.5) !important;
+        box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15) !important;
+        outline: none !important;
+    }
+    .admin-layout .data-table th {
+        color: #7a7b8d !important;
+        background: rgba(255, 255, 255, 0.03) !important;
+    }
+    .admin-layout .data-table td {
+        color: #c8c9d4 !important;
+        border-color: rgba(255, 255, 255, 0.04) !important;
+    }
+    .admin-layout .data-table tr:hover td {
+        background: rgba(255, 255, 255, 0.03) !important;
+    }
+    .admin-layout .table-container {
+        border-color: rgba(255, 255, 255, 0.06) !important;
+    }
+    .admin-layout .badge-blue,
+    .admin-layout .badge-green,
+    .admin-layout .badge-orange,
+    .admin-layout .badge-red,
+    .admin-layout .badge-purple,
+    .admin-layout .badge-primary,
+    .admin-layout .badge-amber,
+    .admin-layout .badge-slate {
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    }
+    .admin-layout .btn-primary {
+        background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+        color: #1a0a00 !important;
+        box-shadow: 0 2px 8px rgba(245, 158, 11, 0.25) !important;
+    }
+    .admin-layout .btn-primary:hover {
+        background: linear-gradient(135deg, #fbbf24, #f59e0b) !important;
+        box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35) !important;
+    }
+    .admin-layout .btn-secondary {
+        background: rgba(255, 255, 255, 0.06) !important;
+        color: #c8c9d4 !important;
+        border-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    .admin-layout .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.1) !important;
+        color: #ffffff !important;
+    }
+    .admin-layout .btn-danger {
+        background: rgba(185, 28, 28, 0.8) !important;
+        color: #fca5a5 !important;
+    }
+    .admin-layout .btn-danger:hover {
+        background: rgba(185, 28, 28, 1) !important;
+    }
+    .admin-layout a.text-primary-600,
+    .admin-layout a.text-primary-700 {
+        color: #fbbf24 !important;
+    }
+    .admin-layout .text-primary-600 {
+        color: #fbbf24 !important;
+    }
+    .admin-layout .ring-primary-500 {
+        --tw-ring-color: rgba(245, 158, 11, 0.4) !important;
+    }
+    .admin-layout .border-gray-200,
+    .admin-layout .border-gray-100 {
+        border-color: rgba(255, 255, 255, 0.06) !important;
+    }
+    .admin-layout .shadow-sm {
+        box-shadow: 0 1px 3px rgba(0,0,0,0.3) !important;
+    }
+    .admin-layout .text-gray-500,
+    .admin-layout .text-gray-400,
+    .admin-layout .text-gray-600 {
+        color: #7a7b8d !important;
+    }
+    .admin-layout .text-gray-900 {
+        color: #e2e3e8 !important;
+    }
+    .admin-layout .text-gray-700 {
+        color: #c8c9d4 !important;
+    }
+    .admin-layout .bg-primary-600 {
+        background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+        color: #1a0a00 !important;
+    }
+    .admin-layout .border-primary-200,
+    .admin-layout .border-primary-400 {
+        border-color: rgba(245, 158, 11, 0.3) !important;
+    }
+    .admin-layout .bg-primary-50 {
+        background: rgba(245, 158, 11, 0.08) !important;
+    }
+    .admin-layout .text-primary-700 {
+        color: #fcd34d !important;
+    }
+    .admin-layout .bg-emerald-50 {
+        background: rgba(16, 185, 129, 0.1) !important;
+    }
+    .admin-layout .text-emerald-700 {
+        color: #6ee7b7 !important;
+    }
+    .admin-layout .border-emerald-100 {
+        border-color: rgba(16, 185, 129, 0.2) !important;
+    }
+    .admin-layout .bg-amber-50 {
+        background: rgba(245, 158, 11, 0.08) !important;
+    }
+    .admin-layout .text-amber-700 {
+        color: #fcd34d !important;
+    }
+    .admin-layout .border-amber-100 {
+        border-color: rgba(245, 158, 11, 0.2) !important;
+    }
+    .admin-layout .bg-red-50 {
+        background: rgba(239, 68, 68, 0.1) !important;
+    }
+    .admin-layout .text-red-700 {
+        color: #fca5a5 !important;
+    }
+    .admin-layout .border-red-100 {
+        border-color: rgba(239, 68, 68, 0.2) !important;
+    }
+    .admin-layout .bg-blue-50 {
+        background: rgba(59, 130, 246, 0.1) !important;
+    }
+    .admin-layout .text-blue-700 {
+        color: #93c5fd !important;
+    }
+    .admin-layout .bg-indigo-50 {
+        background: rgba(99, 102, 241, 0.1) !important;
+    }
+    .admin-layout .text-indigo-700 {
+        color: #a5b4fc !important;
+    }
+    .admin-layout .bg-purple-50 {
+        background: rgba(139, 92, 246, 0.1) !important;
+    }
+    .admin-layout .text-purple-700 {
+        color: #c4b5fd !important;
+    }
+    .admin-layout .text-amber-600 {
+        color: #fbbf24 !important;
+    }
+}

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TechDepot - Super Admin Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "primary-container": "#1e3a8a",
+                            "on-primary-container": "#90a8ff",
+                            "surface-variant": "#e0e3e5",
+                            "tertiary": "#002f38",
+                            "on-error": "#ffffff",
+                            "on-tertiary": "#ffffff",
+                            "on-surface-variant": "#444651",
+                            "on-tertiary-container": "#1dbcda",
+                            "surface-container-low": "#f2f4f6",
+                            "secondary-fixed-dim": "#bdc7d8",
+                            "on-tertiary-fixed-variant": "#004e5c",
+                            "surface-container-high": "#e6e8ea",
+                            "error": "#ba1a1a",
+                            "inverse-primary": "#b6c4ff",
+                            "surface-container-highest": "#e0e3e5",
+                            "on-secondary": "#ffffff",
+                            "primary": "#00236f",
+                            "surface-bright": "#f7f9fb",
+                            "secondary-fixed": "#d9e3f4",
+                            "inverse-surface": "#2d3133",
+                            "surface-tint": "#4059aa",
+                            "on-background": "#191c1e",
+                            "on-error-container": "#93000a",
+                            "surface": "#f7f9fb",
+                            "on-secondary-container": "#596372",
+                            "error-container": "#ffdad6",
+                            "on-secondary-fixed-variant": "#3e4755",
+                            "surface-container-lowest": "#ffffff",
+                            "outline": "#757682",
+                            "on-surface": "#191c1e",
+                            "inverse-on-surface": "#eff1f3",
+                            "surface-container": "#eceef0",
+                            "secondary": "#555f6d",
+                            "background": "#f7f9fb",
+                            "on-primary": "#ffffff",
+                            "tertiary-fixed": "#acedff",
+                            "tertiary-container": "#004754",
+                            "on-primary-fixed": "#00164e",
+                            "on-tertiary-fixed": "#001f26",
+                            "outline-variant": "#c5c5d3",
+                            "secondary-container": "#d6e0f1",
+                            "primary-fixed-dim": "#b6c4ff",
+                            "on-secondary-fixed": "#121c28",
+                            "surface-dim": "#d8dadc",
+                            "tertiary-fixed-dim": "#4cd7f6",
+                            "primary-fixed": "#dce1ff",
+                            "on-primary-fixed-variant": "#264191"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                    },
+                    "spacing": {
+                            "md": "16px",
+                            "gutter": "20px",
+                            "lg": "24px",
+                            "container_max": "1440px",
+                            "2xl": "48px",
+                            "sm": "8px",
+                            "xs": "4px",
+                            "base": "4px",
+                            "xl": "32px"
+                    },
+                    "fontFamily": {
+                            "body-lg": ["Inter"],
+                            "body-md": ["Inter"],
+                            "label-caps": ["Inter"],
+                            "body-sm": ["Inter"],
+                            "headline-lg": ["Inter"],
+                            "headline-md": ["Inter"],
+                            "headline-xl": ["Inter"],
+                            "code-sm": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                            "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                            "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                            "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                            "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                            "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                            "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                            "headline-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                            "code-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Custom scrollbar for data density */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c5c5d3;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #757682;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md flex h-screen overflow-hidden antialiased">
+<!-- SideNavBar (Shared Component Execution) -->
+<nav class="fixed left-0 top-0 h-screen w-64 flex flex-col py-md px-sm bg-surface-container-low border-r border-outline-variant z-40">
+<!-- Header -->
+<div class="flex items-center gap-sm px-sm mb-lg">
+<div class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">build</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">TechDepot Admin</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Workshop Management</p>
+</div>
+</div>
+<!-- CTA -->
+<div class="px-sm mb-lg">
+<button class="w-full bg-primary text-on-primary font-body-md font-medium py-2 px-4 rounded-lg flex items-center justify-center gap-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Ticket
+            </button>
+</div>
+<!-- Main Navigation -->
+<div class="flex-1 flex flex-col gap-xs font-body-sm text-body-sm">
+<!-- Active Tab -->
+<a class="flex items-center gap-md px-md py-2.5 bg-secondary-container text-on-secondary-container font-semibold rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+                Dashboard
+            </a>
+<!-- Inactive Tabs -->
+<a class="flex items-center gap-md px-md py-2.5 text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">confirmation_number</span>
+                Tickets
+            </a>
+<a class="flex items-center gap-md px-md py-2.5 text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+                Inventory
+            </a>
+<a class="flex items-center gap-md px-md py-2.5 text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+                Clients
+            </a>
+<a class="flex items-center gap-md px-md py-2.5 text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">engineering</span>
+                Team
+            </a>
+<a class="flex items-center gap-md px-md py-2.5 text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+                Reports
+            </a>
+</div>
+<!-- Footer Navigation -->
+<div class="mt-auto pt-md border-t border-outline-variant flex flex-col gap-xs font-body-sm text-body-sm">
+<a class="flex items-center gap-md px-md py-2.5 text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">help</span>
+                Support
+            </a>
+<a class="flex items-center gap-md px-md py-2.5 text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+                Logout
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 ml-64 h-full overflow-y-auto p-lg flex flex-col gap-lg bg-background">
+<!-- Page Header -->
+<header class="flex justify-between items-end pb-sm">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-background">System Overview</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Real-time workshop telemetry and load balancing.</p>
+</div>
+<div class="flex gap-sm">
+<button class="flex items-center gap-xs px-3 py-1.5 border border-outline-variant rounded bg-surface-container-lowest hover:bg-surface-container text-on-surface text-body-sm transition-colors">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+                    Last 7 Days
+                </button>
+</div>
+</header>
+<!-- Global Stats Row -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-md">
+<!-- Stat Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col">
+<div class="flex justify-between items-start mb-sm">
+<span class="font-body-sm text-body-sm text-on-surface-variant uppercase tracking-wider">Total Received</span>
+<span class="material-symbols-outlined text-outline">input</span>
+</div>
+<div class="flex items-baseline gap-sm">
+<span class="font-headline-xl text-headline-xl text-on-surface">1,248</span>
+<span class="font-body-sm text-body-sm text-tertiary-fixed-dim font-medium">+12%</span>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col">
+<div class="flex justify-between items-start mb-sm">
+<span class="font-body-sm text-body-sm text-on-surface-variant uppercase tracking-wider">In Progress</span>
+<span class="material-symbols-outlined text-primary">sync</span>
+</div>
+<div class="flex items-baseline gap-sm">
+<span class="font-headline-xl text-headline-xl text-on-surface">342</span>
+<span class="font-body-sm text-body-sm text-error font-medium">+5%</span>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col">
+<div class="flex justify-between items-start mb-sm">
+<span class="font-body-sm text-body-sm text-on-surface-variant uppercase tracking-wider">Repaired</span>
+<span class="material-symbols-outlined text-tertiary-fixed-dim">check_circle</span>
+</div>
+<div class="flex items-baseline gap-sm">
+<span class="font-headline-xl text-headline-xl text-on-surface">892</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">-2%</span>
+</div>
+</div>
+<!-- Stat Card 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col">
+<div class="flex justify-between items-start mb-sm">
+<span class="font-body-sm text-body-sm text-on-surface-variant uppercase tracking-wider">Delivered</span>
+<span class="material-symbols-outlined text-outline">local_shipping</span>
+</div>
+<div class="flex items-baseline gap-sm">
+<span class="font-headline-xl text-headline-xl text-on-surface">850</span>
+<span class="font-body-sm text-body-sm text-tertiary-fixed-dim font-medium">+18%</span>
+</div>
+</div>
+</section>
+<!-- Middle Row: Chart & Quick Actions -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+<!-- Performance Chart -->
+<div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col min-h-[300px]">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Weekly Activity Volume</h3>
+<button class="text-primary hover:bg-surface-container p-1 rounded transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<!-- Simulated Chart Area -->
+<div class="flex-1 flex items-end justify-between gap-2 pt-lg relative border-b border-outline-variant">
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-20">
+<div class="w-full h-px bg-outline"></div>
+<div class="w-full h-px bg-outline"></div>
+<div class="w-full h-px bg-outline"></div>
+<div class="w-full h-px bg-outline"></div>
+</div>
+<!-- Bars -->
+<div class="w-full bg-primary-container rounded-t-sm h-[40%] hover:bg-primary transition-colors cursor-pointer group relative"></div>
+<div class="w-full bg-primary-container rounded-t-sm h-[65%] hover:bg-primary transition-colors cursor-pointer"></div>
+<div class="w-full bg-primary-container rounded-t-sm h-[30%] hover:bg-primary transition-colors cursor-pointer"></div>
+<div class="w-full bg-primary rounded-t-sm h-[85%] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] cursor-pointer"></div>
+<div class="w-full bg-primary-container rounded-t-sm h-[50%] hover:bg-primary transition-colors cursor-pointer"></div>
+<div class="w-full bg-primary-container rounded-t-sm h-[75%] hover:bg-primary transition-colors cursor-pointer"></div>
+<div class="w-full bg-primary-container rounded-t-sm h-[45%] hover:bg-primary transition-colors cursor-pointer"></div>
+</div>
+<div class="flex justify-between mt-2 font-body-sm text-body-sm text-on-surface-variant px-2">
+<span>Mon</span><span>Tue</span><span>Wed</span><span class="text-primary font-medium">Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+</div>
+</div>
+<!-- Quick Actions -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md">Quick Actions</h3>
+<div class="flex flex-col gap-sm flex-1">
+<button class="w-full text-left p-3 border border-outline-variant rounded flex items-center gap-3 hover:bg-surface-container transition-colors group">
+<div class="w-8 h-8 rounded bg-surface-container-high text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+</div>
+<div>
+<div class="font-body-md font-medium text-on-surface">Create Technician</div>
+<div class="font-body-sm text-on-surface-variant">Onboard new personnel</div>
+</div>
+</button>
+<button class="w-full text-left p-3 border border-outline-variant rounded flex items-center gap-3 hover:bg-surface-container transition-colors group">
+<div class="w-8 h-8 rounded bg-surface-container-high text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">request_quote</span>
+</div>
+<div>
+<div class="font-body-md font-medium text-on-surface">View Financial Reports</div>
+<div class="font-body-sm text-on-surface-variant">Weekly revenue breakdown</div>
+</div>
+</button>
+<button class="w-full text-left p-3 border border-outline-variant rounded flex items-center gap-3 hover:bg-surface-container transition-colors group mt-auto">
+<div class="w-8 h-8 rounded bg-surface-container-high text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+</div>
+<div>
+<div class="font-body-md font-medium text-on-surface">System Settings</div>
+<div class="font-body-sm text-on-surface-variant">Configure workshop params</div>
+</div>
+</button>
+</div>
+</div>
+</section>
+<!-- Bottom Row: Table & Locations -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-lg pb-lg">
+<!-- Technician Activity Table -->
+<div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-lg flex flex-col overflow-hidden">
+<div class="p-md border-b border-outline-variant flex justify-between items-center bg-surface-container-lowest">
+<h3 class="font-headline-md text-headline-md text-on-surface">Recent Technician Activity</h3>
+<a class="font-body-sm text-body-sm text-primary hover:underline" href="#">View All Roster</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface font-body-sm font-semibold uppercase tracking-wide">
+<th class="p-3 border-b border-outline-variant">Technician</th>
+<th class="p-3 border-b border-outline-variant">Current Load</th>
+<th class="p-3 border-b border-outline-variant">Avg Repair Time</th>
+<th class="p-3 border-b border-outline-variant">Status</th>
+</tr>
+</thead>
+<tbody class="font-body-sm">
+<tr class="hover:bg-surface transition-colors border-b border-outline-variant">
+<td class="p-3 flex items-center gap-3">
+<img class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A small, professional headshot photo of a male technician in a clean white industrial setting, wearing a blue uniform shirt. Sharp focus, bright studio lighting, neutral background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvQeXZpjcsZN5_yWH-3lVUbVg0Jpy7bhzg3JOTKq1xGDOP_ZdWBsr6SoIRzZ1bDPjcnwL0m_V7XoT-NAWp2sT7PSuYw6csRJA-hOM_yOXFE-xCY6yOd0k4lh9dvNYMY31F24_KgGhU4RcbT7kNvsLXpg0s4tBzdK_Egs1r2Qz-hDV08WpEwsXXTVA1UYDLaJnRt6i_aId_3w-0X2CxOcFrWjfEh2N3j1ebh_0jscf6ssguOHiBb0wI"/>
+<span class="font-medium text-on-surface">Marcus Vance</span>
+</td>
+<td class="p-3">
+<div class="flex items-center gap-2">
+<div class="w-24 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-error w-[85%]"></div>
+</div>
+<span class="text-on-surface-variant">85%</span>
+</div>
+</td>
+<td class="p-3 font-code-sm text-code-sm text-on-surface">1h 12m</td>
+<td class="p-3">
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<span class="text-on-surface">At Capacity</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface transition-colors border-b border-outline-variant">
+<td class="p-3 flex items-center gap-3">
+<img class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A small, professional headshot photo of a female technician with safety glasses in a bright workshop environment. High contrast, modern technical aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJm8n3eVHEC93oZunAvRuXk8g4iIjP5NQH8dGQCJSP8Fx0PiyvDdr583mS-ti2dYVPaxxc8TEE_d7_k2xeVF0qkzq25GIhwMsBkNyuVd1JeD3VbMnc7GAIA9-0ihorJEy6qJGly95ldsqKPxNivhuhakXFEH1pyHPZYqDBqxQ2VD9fSGXL_cq2RcSc1TsPIcGdQKQ50kGGzQKVif3XvHsvc3lzzZJT9fbHEPmqfgHYPKpXU3A5Ipk7"/>
+<span class="font-medium text-on-surface">Sarah Jenkins</span>
+</td>
+<td class="p-3">
+<div class="flex items-center gap-2">
+<div class="w-24 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-fixed-dim w-[40%]"></div>
+</div>
+<span class="text-on-surface-variant">40%</span>
+</div>
+</td>
+<td class="p-3 font-code-sm text-code-sm text-on-surface">45m</td>
+<td class="p-3">
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></div>
+<span class="text-on-surface">Available</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface transition-colors border-b border-outline-variant">
+<td class="p-3 flex items-center gap-3">
+<img class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A small, professional headshot photo of a male technician looking focused, subtle workshop background blur, light mode corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOcJoVIGnFXVV1DlmzRGlOtjUX6SULS4lZO2xqSSO7jndx9vO3d_g9y3AWXB1ZbqihMU_y-M90EQnoMmEkrKLhrWJhW_yt1yTyClm488b8mefeDyWjFqIYuHvpwTC1JH_Jkx2qEddfXc3mil4IVSxr6DoZ2JKKim7EFfqCVJgS8fA8bmHMgeNAhhK4S6Fzk8DbMCWU1xuQosjclPDYqsLwSQvK432rq0HyCgPDZJQSfyEZBDXIs-cd"/>
+<span class="font-medium text-on-surface">David Chen</span>
+</td>
+<td class="p-3">
+<div class="flex items-center gap-2">
+<div class="w-24 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[65%]"></div>
+</div>
+<span class="text-on-surface-variant">65%</span>
+</div>
+</td>
+<td class="p-3 font-code-sm text-code-sm text-on-surface">1h 05m</td>
+<td class="p-3">
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-on-surface">Optimal</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- POS Locations List -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg flex flex-col overflow-hidden">
+<div class="p-md border-b border-outline-variant bg-surface-container-lowest">
+<h3 class="font-headline-md text-headline-md text-on-surface">Service Locations</h3>
+</div>
+<div class="flex-1 overflow-y-auto p-3 flex flex-col gap-2">
+<div class="flex items-start gap-3 p-3 border border-outline-variant rounded bg-surface hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">storefront</span>
+</div>
+<div class="flex-1">
+<div class="font-body-md font-medium text-on-surface">Downtown Hub</div>
+<div class="font-body-sm text-on-surface-variant flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">map</span>
+                                142 Commerce St.
+                            </div>
+</div>
+<div class="flex items-center gap-1">
+<div class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Active</span>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 border border-outline-variant rounded bg-surface hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="w-10 h-10 rounded bg-surface-container-high text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">warehouse</span>
+</div>
+<div class="flex-1">
+<div class="font-body-md font-medium text-on-surface">Northside Depot</div>
+<div class="font-body-sm text-on-surface-variant flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">map</span>
+                                88 Industrial Pkwy
+                            </div>
+</div>
+<div class="flex items-center gap-1">
+<div class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Active</span>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 border border-outline-variant rounded bg-surface hover:bg-surface-container-low transition-colors cursor-pointer opacity-75">
+<div class="w-10 h-10 rounded bg-surface-container-high text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">store</span>
+</div>
+<div class="flex-1">
+<div class="font-body-md font-medium text-on-surface">Westend Kiosk</div>
+<div class="font-body-sm text-on-surface-variant flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">map</span>
+                                Mall Atrium, Lvl 1
+                            </div>
+</div>
+<div class="flex items-center gap-1">
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Closed</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</body></html>

@@ -1,0 +1,57 @@
+{
+    "name": "laravel/laravel",
+    "type": "project",
+    "description": "TechDepot - Gestion de réparations d'appareils",
+    "keywords": ["laravel", "techdepot", "reparation", "fixit"],
+    "license": "MIT",
+"require": {
+        "php": "^8.2",
+        "barryvdh/laravel-dompdf": "*",
+        "chillerlan/php-qrcode": "*",
+        "fedapay/fedapay-php": "*",
+        "guzzlehttp/guzzle": "^7.0.1",
+        "laravel/framework": "^12.0"
+    },
+    "require-dev": {
+        "fakerphp/faker": "^1.9.6",
+        "laravel/pint": "^1.0",
+        "laravel/sail": "^1.0.1",
+        "mockery/mockery": "^1.4.4",
+        "nunomaduro/collision": "^8.0",
+        "phpunit/phpunit": "^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/",
+            "FedaPay\\": "vendor/fedapay/fedapay-php/lib/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump"
+        ],
+        "post-root-package-install": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+        ],
+        "post-create-project-cmd": [
+            "@php artisan generate:keys"
+        ]
+    },
+    "config": {
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "optimize-autoloader": true
+    },
+    "extra": {
+        "laravel": {
+            "dont-discover": []
+        }
+    }
+}

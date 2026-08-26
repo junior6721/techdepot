@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TechDepot - Fiche d'Intervention</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#1e3a8a",
+                    "on-primary-container": "#90a8ff",
+                    "surface-variant": "#e0e3e5",
+                    "tertiary": "#002f38",
+                    "on-error": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#444651",
+                    "on-tertiary-container": "#1dbcda",
+                    "surface-container-low": "#f2f4f6",
+                    "secondary-fixed-dim": "#bdc7d8",
+                    "on-tertiary-fixed-variant": "#004e5c",
+                    "surface-container-high": "#e6e8ea",
+                    "error": "#ba1a1a",
+                    "inverse-primary": "#b6c4ff",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-secondary": "#ffffff",
+                    "primary": "#00236f",
+                    "surface-bright": "#f7f9fb",
+                    "secondary-fixed": "#d9e3f4",
+                    "inverse-surface": "#2d3133",
+                    "surface-tint": "#4059aa",
+                    "on-background": "#191c1e",
+                    "on-error-container": "#93000a",
+                    "surface": "#f7f9fb",
+                    "on-secondary-container": "#596372",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#3e4755",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#757682",
+                    "on-surface": "#191c1e",
+                    "inverse-on-surface": "#eff1f3",
+                    "surface-container": "#eceef0",
+                    "secondary": "#555f6d",
+                    "background": "#f7f9fb",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed": "#acedff",
+                    "tertiary-container": "#004754",
+                    "on-primary-fixed": "#00164e",
+                    "on-tertiary-fixed": "#001f26",
+                    "outline-variant": "#c5c5d3",
+                    "secondary-container": "#d6e0f1",
+                    "primary-fixed-dim": "#b6c4ff",
+                    "on-secondary-fixed": "#121c28",
+                    "surface-dim": "#d8dadc",
+                    "tertiary-fixed-dim": "#4cd7f6",
+                    "primary-fixed": "#dce1ff",
+                    "on-primary-fixed-variant": "#264191"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "gutter": "20px",
+                    "lg": "24px",
+                    "container_max": "1440px",
+                    "2xl": "48px",
+                    "sm": "8px",
+                    "xs": "4px",
+                    "base": "4px",
+                    "xl": "32px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "code-sm": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "code-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for a more industrial feel */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #c5c5d3; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #757682; }
+        
+        /* Form Input focus states tailored to the brand guide */
+        .tech-input:focus {
+            border-color: #06B6D4; /* Cyan accent requested in instructions, falling back to inline if tailwind lacks it for specific request, but using primary token where possible */
+            outline: none;
+            box-shadow: 0 0 0 1px #06B6D4;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased overflow-hidden flex h-screen">
+<!-- Shared Component: SideNavBar -->
+<nav class="hidden md:flex bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant dark:border-outline fixed left-0 top-0 h-screen w-64 flex-col py-md px-sm z-40 transition-all duration-200 ease-in-out">
+<div class="flex items-center gap-md px-sm mb-xl">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center text-on-primary-container overflow-hidden">
+<img alt="TechDepot Workshop Logo" class="w-full h-full object-cover" data-alt="A clean, minimalist vector logo design for a modern technology repair workshop, featuring geometric shapes in blue and white on a solid background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFbSMZjuVTBQdS_hTM8i9lurAbz4BH9CeB7ZKZwznY4P83SfkMOJPv_EjEjEtE8WYA0Num6b9PkA2SW2ilCGH5AeS1_raQrHqYhmVjOs_d1NfdFHaMtUvvxMNhsJ2-9LUe4itzSSaLpuJcLvPrBEMB08595hRnRFVDXv4SuD231UqFh2zORv9OzYGdkUL_EmFf6inI-wx1iS9UYspzZ51JKZN5wS-nq8LxEaod5vOO_DRu1g7zASIU"/>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-inverse-primary truncate">TechDepot Admin</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Workshop Management</p>
+</div>
+</div>
+<div class="px-sm mb-lg">
+<button class="w-full bg-primary text-on-primary rounded-lg py-sm px-md flex items-center justify-center gap-sm font-label-caps text-label-caps hover:bg-primary-container hover:text-on-primary-container transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Ticket
+            </button>
+</div>
+<ul class="flex flex-col gap-xs flex-1 overflow-y-auto">
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+</li>
+<!-- ACTIVE TAB -->
+<li>
+<a class="flex items-center gap-md px-md py-sm bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary font-semibold rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">confirmation_number</span>
+<span class="font-body-md text-body-md">Tickets</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-body-md text-body-md">Inventory</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-body-md text-body-md">Clients</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">engineering</span>
+<span class="font-body-md text-body-md">Team</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md text-body-md">Reports</span>
+</a>
+</li>
+</ul>
+<ul class="flex flex-col gap-xs mt-auto pt-md border-t border-outline-variant">
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-md text-body-md">Support</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-body-md text-body-md">Logout</span>
+</a>
+</li>
+</ul>
+</nav>
+<!-- Main Workspace Area -->
+<div class="flex-1 flex flex-col md:ml-64 h-screen bg-slate-50"> <!-- Emulating background level 0 -->
+<!-- Shared Component: TopNavBar -->
+<header class="bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline fixed top-0 right-0 w-full md:w-[calc(100%-256px)] z-30 flex justify-between items-center px-lg h-16 transition-colors duration-200">
+<div class="flex items-center gap-lg w-full max-w-2xl">
+<!-- Search bar on_left per JSON -->
+<div class="relative w-full hidden sm:block">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border border-transparent focus:border-outline-variant rounded-full py-2 pl-xl pr-md font-body-sm text-body-sm text-on-surface focus:outline-none transition-colors w-full md:w-96" placeholder="Search tickets, clients, or IMEI..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md ml-auto">
+<button class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant cursor-pointer ml-sm">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="A professional headshot of a technical workshop manager in a well-lit studio setting with a neutral gray background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhmIIayL1xOTQ2s28Kw-Bmo809GY9Ob7CaygD6R23zvkt3aDdL8I6fuNDfJmUgkXVdvje18SS8ABigak1MCXfnhR39QfF1gEkTXLPgYuxBy6RtujFgpJAbpDgEXHmQs_6uyPS4njAeWUNo-cJW7akLRlZ48inFji4JqCVtaukZo12nV5hR9ThfWgXFYtO6lUO3AlXOGMb47hnOCrNpqsYz49Nlti1ViFJDLwJE27BzFEEfTFiZVSl6"/>
+</div>
+</div>
+</header>
+<!-- Main Canvas Content -->
+<main class="flex-1 overflow-y-auto pt-16 p-lg bg-surface-container-low">
+<div class="max-w-[1200px] mx-auto w-full">
+<!-- Page Header -->
+<div class="mb-lg flex justify-between items-end flex-wrap gap-4">
+<div>
+<div class="flex items-center gap-2 text-on-surface-variant mb-1">
+<a class="font-body-sm text-body-sm hover:text-primary transition-colors" href="#">Tickets</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="font-body-sm text-body-sm">Registration</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Fiche d'Intervention</h2>
+</div>
+<div class="flex items-center gap-3">
+<span class="flex items-center gap-2 bg-surface border border-outline-variant rounded-full px-3 py-1 font-body-sm text-body-sm text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Draft Mode
+                        </span>
+</div>
+</div>
+<!-- Registration Form - Bento Grid Layout -->
+<form class="grid grid-cols-1 md:grid-cols-12 gap-lg">
+<!-- 1. Client Info (Level 1 Card) -->
+<div class="md:col-span-4 bg-surface border border-outline-variant rounded-xl p-lg flex flex-col gap-md">
+<div class="flex items-center gap-2 border-b border-outline-variant pb-sm mb-sm">
+<span class="material-symbols-outlined text-primary">person</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Client Info</h3>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Full Name</label>
+<input class="tech-input bg-surface w-full border border-outline-variant rounded-md px-md py-sm font-body-md text-body-md text-on-surface" placeholder="e.g. Jean Dupont" type="text"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Phone Number</label>
+<input class="tech-input bg-surface w-full border border-outline-variant rounded-md px-md py-sm font-body-md text-body-md text-on-surface" placeholder="+33 6 12 34 56 78" type="tel"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Email Address</label>
+<input class="tech-input bg-surface w-full border border-outline-variant rounded-md px-md py-sm font-body-md text-body-md text-on-surface" placeholder="client@example.com" type="email"/>
+</div>
+</div>
+<!-- 2. Device Info (Level 1 Card) -->
+<div class="md:col-span-8 bg-surface border border-outline-variant rounded-xl p-lg flex flex-col gap-md">
+<div class="flex items-center gap-2 border-b border-outline-variant pb-sm mb-sm">
+<span class="material-symbols-outlined text-primary">devices</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Device Details</h3>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Device Type</label>
+<div class="relative">
+<select class="tech-input appearance-none bg-surface w-full border border-outline-variant rounded-md px-md py-sm font-body-md text-body-md text-on-surface cursor-pointer">
+<option disabled="" selected="" value="">Select Type...</option>
+<option value="gsm">GSM / Smartphone</option>
+<option value="pc">PC / Laptop</option>
+<option value="tablet">Tablet</option>
+</select>
+<span class="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">arrow_drop_down</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Brand</label>
+<input class="tech-input bg-surface w-full border border-outline-variant rounded-md px-md py-sm font-body-md text-body-md text-on-surface" placeholder="e.g. Apple, Samsung, Dell" type="text"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Model</label>
+<input class="tech-input bg-surface w-full border border-outline-variant rounded-md px-md py-sm font-body-md text-body-md text-on-surface" placeholder="e.g. iPhone 13 Pro, XPS 15" type="text"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">IMEI / Serial Number</label>
+<input class="tech-input font-code-sm text-code-sm bg-surface w-full border border-outline-variant rounded-md px-md py-sm text-on-surface" placeholder="Enter 15-digit IMEI or SN" type="text"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">Required for tracking hardware.</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 mt-sm border-t border-outline-variant pt-md">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Included Accessories</label>
+<div class="flex flex-wrap gap-sm">
+<label class="flex items-center gap-2 cursor-pointer bg-surface-container-low px-3 py-1 rounded-full border border-outline-variant hover:border-primary transition-colors">
+<input class="rounded text-primary focus:ring-primary w-4 h-4 border-outline" type="checkbox"/>
+<span class="font-body-sm text-body-sm">Charger</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer bg-surface-container-low px-3 py-1 rounded-full border border-outline-variant hover:border-primary transition-colors">
+<input class="rounded text-primary focus:ring-primary w-4 h-4 border-outline" type="checkbox"/>
+<span class="font-body-sm text-body-sm">Case/Cover</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer bg-surface-container-low px-3 py-1 rounded-full border border-outline-variant hover:border-primary transition-colors">
+<input class="rounded text-primary focus:ring-primary w-4 h-4 border-outline" type="checkbox"/>
+<span class="font-body-sm text-body-sm">SIM Card</span>
+</label>
+</div>
+</div>
+</div>
+</form>
+</div>
+</main>
+</div>
+</body></html>
